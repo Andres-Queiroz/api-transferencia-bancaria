@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "id": "9c168951b3903eae95b3277ed45af7d304c65685cc93b7991c63203c65645b4a",
+  "stage": "domain-design",
+  "unit": null,
+  "workflow": null,
+  "attempt": "STAGE_STARTED:2026-12-04T10:50:45Z:C:\\Users\\Andre\\Documents\\api-transferencias\\aidlc\\spaces\\default\\intents\\261203-api-transferencias\\audit\\andres-5bc0cf08c4af.md:465",
+  "questions_file": "aidlc/spaces/default/intents/261203-api-transferencias/inception/domain-design/domain-design-questions.md",
+  "questions_sha256": "21125fd5deffef5495aeaf9e2c178719c843cf66d3feb9a3494c894ba935ff32",
+  "choice": "Looks correct",
+  "recorded_at": "2026-12-04T11:06:34Z"
+}

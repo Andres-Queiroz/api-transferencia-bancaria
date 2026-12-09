@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "stateSignature": "ede2bae659bbe9028f71ad4208c1b59f22100e80031597becef346d2f1dbb5a4",
+  "signature": "b18f35b690253317512fb35d1e3aed9f18adc92e209cfe1768ee92d4146edee6",
+  "count": 1,
+  "codes": [
+    "SUMMARY_ANSWER_INVALID"
+  ],
+  "resetToken": "WORKFLOW_STARTED\u00002026-12-03T03:30:11Z\u0000C:\\Users\\Andre\\Documents\\api-transferencias\\aidlc\\spaces\\default\\intents\\261203-api-transferencias\\audit\\andres-5bc0cf08c4af.md\u00000",
+  "refusal": {
+    "code": "SUMMARY_ANSWER_INVALID",
+    "blockedAction": "summary-confirmation",
+    "stage": "practices-discovery",
+    "state": "in-progress",
+    "invariant": "Generated outputs descend from a current human-backed summary confirmation.",
+    "userMessage": "Refusing to complete \"practices-discovery\": C:\\Users\\Andre\\Documents\\api-transferencias\\aidlc\\spaces\\default\\intents\\261203-api-transferencias\\inception\\practices-discovery\\practices-discovery-questions.md must contain exactly one `[Answer]: Looks correct` in its Consolidated Summary Confirmation section.",
+    "remedies": [
+      {
+        "op": "request-review",
+        "action": "Request the next permitted review for the current attempt.",
+        "requiresHuman": false,
+        "executableNow": false,
+        "interaction": "external-work"
+      },
+      {
+        "op": "reconfirm-summary",
+        "label": "Confirm the summary again",
+        "description": "I'll show you the current summary of your answers for Practices Discovery to confirm, then save its documents again from it.",
+        "action": "Present the current consolidated summary and record it with the checkpoint flags (a plain decision or answer never counts): `aidlc engine log decision --checkpoint summary-confirmation --stage practices-discovery --questions-file '<path to practices-discovery-questions.md>' --decision 'Does this all look correct?' --options 'Looks correct,Request changes'`, with exactly one blank `[Answer]:` line in the summary section; end the turn; after the human's fresh reply run `aidlc engine log answer --checkpoint summary-confirmation --stage practices-discovery --questions-file '<path to practices-discovery-questions.md>' --details 'Looks correct'`. Then regenerate or re-save the produced artifacts.",
+        "requiresHuman": true,
+        "executableNow": true,
+        "interaction": "human-input"
+      },
+      {
+        "op": "request-changes",
+        "label": "Request Changes",
+        "description": "Tell me what should change in Practices Discovery, and I'll revise it.",
+        "action": "When the person already said what should change for stage \"practices-discovery\", submit Request Changes with their exact text unchanged, adding it as a shell-safe `--reason` value to `aidlc engine orchestrate report --stage practices-discovery --result rejected --user-input 'Request Changes'`. Otherwise ask \"What should change?\" and end the turn, then submit Request Changes with their exact text unchanged, adding it as a shell-safe `--reason` value to `aidlc engine orchestrate report --stage practices-discovery --result rejected --user-input 'Request Changes'`. Either way that unlocks revision and a fresh review.",
+        "requiresHuman": true,
+        "executableNow": true,
+        "interaction": "human-input"
+      }
+    ]
+  },
+  "updatedAt": "2026-12-04T01:08:22Z"
+}

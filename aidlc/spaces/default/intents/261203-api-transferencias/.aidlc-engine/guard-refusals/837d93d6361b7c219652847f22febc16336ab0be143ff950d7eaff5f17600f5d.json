@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "stateSignature": "bfd08181c95430ba76f8d1224e68ff6c2b7831f42117405353c5e23763a00a7d",
+  "signature": "d899c08af38ee9c2df1910cb8b28bac6e55260e289137365a645bdbbc03a440a",
+  "count": 1,
+  "codes": [
+    "SUMMARY_QUESTIONS_MISSING"
+  ],
+  "resetToken": "WORKFLOW_STARTED\u00002026-12-03T03:30:11Z\u0000C:\\Users\\Andre\\Documents\\api-transferencias\\aidlc\\spaces\\default\\intents\\261203-api-transferencias\\audit\\andres-5bc0cf08c4af.md\u00000",
+  "refusal": {
+    "code": "SUMMARY_QUESTIONS_MISSING",
+    "blockedAction": "summary-confirmation",
+    "stage": "contract-design",
+    "state": "in-progress",
+    "invariant": "Generated outputs descend from a current human-backed summary confirmation.",
+    "userMessage": "Refusing to complete \"contract-design\": its question flow has no contract-design-questions.md file. Create and answer the stage questions, then record the consolidated summary checkpoint before generating artifacts.",
+    "remedies": [
+      {
+        "op": "ask-stage-questions",
+        "action": "Ask the person the stage's questions through its question flow, in `aidlc/spaces/default/intents/261203-api-transferencias/inception/contract-design/contract-design-questions.md`, confirm their summary with them, then save each of its documents again from the confirmed answers.",
+        "requiresHuman": false,
+        "executableNow": true,
+        "interaction": "external-work"
+      },
+      {
+        "op": "request-review",
+        "action": "Request the next permitted review for the current attempt: run `aidlc engine log review --stage contract-design --reviewer aidlc-architecture-reviewer-agent --iteration 1 --project-dir 'C:\\Users\\Andre\\Documents\\api-transferencias'`, then dispatch the reviewer named in it as a new subagent and have it write the `reviewFile` that command returns: that file is the reviewer's, so never write it yourself and never stand in for it (`.kiro/aidlc-common/protocols/stage-protocol-reviewer.md` step 1 says what to pass it). When its verdict is back, record it with the `recordVerdict` command the request returns.",
+        "requiresHuman": false,
+        "executableNow": false,
+        "interaction": "external-work"
+      },
+      {
+        "op": "reconfirm-summary",
+        "label": "Answer its questions",
+        "description": "I'll ask you the questions for Contract Design, show you a summary of your answers to confirm, then save its documents again from them.",
+        "action": "Ask the person the stage's questions through its question flow, in `aidlc/spaces/default/intents/261203-api-transferencias/inception/contract-design/contract-design-questions.md` first. Present the current consolidated summary and record it with the checkpoint flags (a plain decision or answer never counts): `aidlc engine log decision --checkpoint summary-confirmation --stage contract-design --questions-file aidlc/spaces/default/intents/261203-api-transferencias/inception/contract-design/contract-design-questions.md --decision 'Does this all look correct?' --options 'Looks correct,Request changes'`, with exactly one blank `[Answer]:` line in the summary section; end the turn; after the human's fresh reply run `aidlc engine log answer --checkpoint summary-confirmation --stage contract-design --questions-file aidlc/spaces/default/intents/261203-api-transferencias/inception/contract-design/contract-design-questions.md --details 'Looks correct'`. Then regenerate or re-save the produced artifacts.",
+        "requiresHuman": true,
+        "executableNow": true,
+        "interaction": "human-input"
+      },
+      {
+        "op": "request-changes",
+        "label": "Request Changes",
+        "description": "Tell me what should change in Contract Design, and I'll revise it.",
+        "action": "When the person already said what should change for stage \"contract-design\", submit Request Changes with their exact text unchanged, adding it as a shell-safe `--reason` value to `aidlc engine orchestrate report --stage contract-design --result rejected --user-input 'Request Changes'`. Otherwise ask \"What should change?\" and end the turn, then submit Request Changes with their exact text unchanged, adding it as a shell-safe `--reason` value to `aidlc engine orchestrate report --stage contract-design --result rejected --user-input 'Request Changes'`. Either way that unlocks revision and a fresh review.",
+        "requiresHuman": true,
+        "executableNow": true,
+        "interaction": "human-input"
+      }
+    ]
+  },
+  "updatedAt": "2026-12-04T11:34:23Z"
+}

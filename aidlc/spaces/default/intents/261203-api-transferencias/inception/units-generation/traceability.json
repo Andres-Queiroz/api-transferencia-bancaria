@@ -1,0 +1,13 @@
+{
+  "stage": "units-generation",
+  "upstream_ids": ["US1.1", "US1.2", "US1.3", "US2.1", "US2.2", "US3.1", "US3.2"],
+  "coverage": [
+    { "id": "US1.1", "status": "OK", "target": "Unit 3: Transfer Core" },
+    { "id": "US1.2", "status": "OK", "target": "Unit 2: Account Management" },
+    { "id": "US1.3", "status": "OK", "target": "Unit 3: Transfer Core" },
+    { "id": "US2.1", "status": "OK", "target": "Unit 4: History & Reporting" },
+    { "id": "US2.2", "status": "OK", "target": "Unit 4: History & Reporting" },
+    { "id": "US3.1", "status": "GAP", "target": "Unit 4: History & Reporting", "note": "Exportação CSV - Could-have, future scope" },
+    { "id": "US3.2", "status": "GAP", "target": "Unit 4: History & Reporting", "note": "Notificações - Could-have, future scope" }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "stage_slug": "intent-capture",
+  "space": "default",
+  "intent": "261203-api-transferencias",
+  "selections": [
+    {
+      "candidate_id": "c1",
+      "type": "learning",
+      "scope": "project",
+      "heading": "Corrections",
+      "text": "ALWAYS keep responses objective and avoid requesting artifact regeneration without necessity",
+      "source": "user_addition"
+    }
+  ]
+}

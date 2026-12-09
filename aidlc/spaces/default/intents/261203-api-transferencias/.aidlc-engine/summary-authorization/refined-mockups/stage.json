@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "id": "d2d7d8d3a2aeb04196dc8dcb25d381f1fd0032100356297e921393e4260fdc0b",
+  "stage": "refined-mockups",
+  "unit": null,
+  "workflow": null,
+  "attempt": "STAGE_STARTED:2026-12-04T02:32:17Z:C:\\Users\\Andre\\Documents\\api-transferencias\\aidlc\\spaces\\default\\intents\\261203-api-transferencias\\audit\\andres-5bc0cf08c4af.md:411",
+  "questions_file": "aidlc/spaces/default/intents/261203-api-transferencias/inception/refined-mockups/refined-mockups-questions.md",
+  "questions_sha256": "4ff8af76518e736dea2856f8fb8db11fb0f33ca102e1acc2d8f516abe652ffb4",
+  "choice": "Looks correct",
+  "recorded_at": "2026-12-04T04:28:20Z"
+}

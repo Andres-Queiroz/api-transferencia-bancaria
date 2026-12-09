@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "stateSignature": "9a7e0616102be308634e3e10fdcdd8d09f8f7e84128a6c36b23232f90a2a165f",
+  "signature": "5e261c699417c3df2dec71f8d5ef39418b95afe054bc58c5127727474c6c1690",
+  "count": 1,
+  "codes": [
+    "REVIEW_EVIDENCE_MISSING"
+  ],
+  "resetToken": "WORKFLOW_STARTED\u00002026-12-03T03:30:11Z\u0000C:\\Users\\Andre\\Documents\\api-transferencias\\aidlc\\spaces\\default\\intents\\261203-api-transferencias\\audit\\andres-5bc0cf08c4af.md\u00000",
+  "refusal": {
+    "code": "REVIEW_EVIDENCE_MISSING",
+    "blockedAction": "present-approval-gate",
+    "stage": "requirements-analysis",
+    "state": "in-progress",
+    "invariant": "Reviewer-bearing stages have current terminal review evidence.",
+    "userMessage": "Cannot present \"requirements-analysis\" for approval because aidlc-product-lead-agent has not reviewed the current output. Apply any fixes first, then request the review with `aidlc engine log review --stage requirements-analysis --reviewer aidlc-product-lead-agent --iteration <next ordinal>` and record its verdict with the same command plus `--verdict <READY|NOT-READY>`. After recording the verdict, do not edit this stage's output documents; include suggestions from a READY review in the approval summary instead.",
+    "remedies": [
+      {
+        "op": "request-review",
+        "action": "Request the next permitted review for the current attempt: run `aidlc engine log review --stage requirements-analysis --reviewer aidlc-product-lead-agent --iteration 1 --project-dir 'C:\\Users\\Andre\\Documents\\api-transferencias'`, then dispatch the reviewer named in it as a new subagent and have it write the `reviewFile` that command returns: that file is the reviewer's, so never write it yourself and never stand in for it (`.kiro/aidlc-common/protocols/stage-protocol-reviewer.md` step 1 says what to pass it). When its verdict is back, record it with the `recordVerdict` command the request returns.",
+        "requiresHuman": false,
+        "executableNow": true,
+        "interaction": "external-work"
+      },
+      {
+        "op": "request-changes",
+        "label": "Request Changes",
+        "description": "Tell me what should change in Requirements Analysis, and I'll revise it.",
+        "action": "When the person already said what should change for stage \"requirements-analysis\", submit Request Changes with their exact text unchanged, adding it as a shell-safe `--reason` value to `aidlc engine orchestrate report --stage requirements-analysis --result rejected --user-input 'Request Changes'`. Otherwise ask \"What should change?\" and end the turn, then submit Request Changes with their exact text unchanged, adding it as a shell-safe `--reason` value to `aidlc engine orchestrate report --stage requirements-analysis --result rejected --user-input 'Request Changes'`. Either way that unlocks revision and a fresh review.",
+        "requiresHuman": true,
+        "executableNow": true,
+        "interaction": "human-input"
+      }
+    ]
+  },
+  "updatedAt": "2026-12-04T01:39:51Z"
+}

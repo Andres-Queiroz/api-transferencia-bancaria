@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "id": "19db214f1b9af81f289ceb1fb4db24fb67389fb34c2d124c81c3b4dac3d9549a",
+  "stage": "intent-capture",
+  "unit": null,
+  "workflow": null,
+  "attempt": "STAGE_STARTED:2026-12-03T03:30:12Z:C:\\Users\\Andre\\Documents\\api-transferencias\\aidlc\\spaces\\default\\intents\\261203-api-transferencias\\audit\\andres-5bc0cf08c4af.md:14",
+  "questions_file": "aidlc/spaces/default/intents/261203-api-transferencias/ideation/intent-capture/intent-capture-questions.md",
+  "questions_sha256": "e54c29d2942244cf2392353967a4f40d0ff71fa86858286ca3c135aaa7e330d0",
+  "choice": "Looks correct",
+  "recorded_at": "2026-12-03T03:45:08Z"
+}

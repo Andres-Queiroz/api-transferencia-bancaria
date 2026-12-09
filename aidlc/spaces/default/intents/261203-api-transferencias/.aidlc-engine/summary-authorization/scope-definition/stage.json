@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "id": "4635b0d367588be47b74bb6c16fb6f88288b8f78b2b0f2c9d9d380408071cddc",
+  "stage": "scope-definition",
+  "unit": null,
+  "workflow": null,
+  "attempt": "STAGE_STARTED:2026-12-03T04:27:00Z:C:\\Users\\Andre\\Documents\\api-transferencias\\aidlc\\spaces\\default\\intents\\261203-api-transferencias\\audit\\andres-5bc0cf08c4af.md:171",
+  "questions_file": "aidlc/spaces/default/intents/261203-api-transferencias/ideation/scope-definition/scope-definition-questions.md",
+  "questions_sha256": "69fb06494c3223536585873c2da1a0ac64d9068a3e5f170a6a20142a5bee7f25",
+  "choice": "Looks correct",
+  "recorded_at": "2026-12-03T04:33:08Z"
+}

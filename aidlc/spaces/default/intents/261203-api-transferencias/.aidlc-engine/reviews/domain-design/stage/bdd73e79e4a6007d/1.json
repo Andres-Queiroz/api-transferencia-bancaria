@@ -1,0 +1,123 @@
+{
+  "version": 1,
+  "stage": "domain-design",
+  "unit": null,
+  "workflow": null,
+  "attempt": "bdd73e79e4a6007d",
+  "iteration": 1,
+  "reviewer": "aidlc-architecture-reviewer-agent",
+  "verdict": "NOT-READY",
+  "request_id": "review:8ab6b44623e08a750b13817e10b02027",
+  "request_challenge": null,
+  "artifact_fingerprint": "sha256:d8a125c76929376d96cdb150c114c78b40f13fd09591c0421b1d27953b1699fe",
+  "source_fingerprint": null,
+  "unit_source_fingerprint": null,
+  "findings": [
+    {
+      "id": "R-01",
+      "severity": "Critical",
+      "location": "aidlc/spaces/default/intents/261203-api-transferencias/inception/domain-design/components.md > TransferenciaComponent references Conta",
+      "finding": "The component's entity definition references Conta entity but doesn't declare ContaComponent as a dependency in the depends_on section",
+      "required_action": "Add ContaComponent to TransferenciaComponent's depends_on list to reflect that it queries account existence",
+      "status": "New"
+    },
+    {
+      "id": "R-02",
+      "severity": "Major",
+      "location": "aidlc/spaces/default/intents/261203-api-transferencias/inception/domain-design/components.md > HistoricoComponent references Transferencia",
+      "finding": "HistoricoComponent references TransferenciaEntity but TransferenciaComponent doesn't expose any method to look up Historico by transfer_id; creates asymmetric dependency without clear contract",
+      "required_action": "Add HistoricoComponent to TransferenciaComponent's dependents to reflect that it records transactions, or clarify the relationship direction in the component summary",
+      "status": "New"
+    },
+    {
+      "id": "R-03",
+      "severity": "Major",
+      "location": "aidlc/spaces/default/intents/261203-api-transferencias/inception/domain-design/components.md > SegurancaComponent dependency chain",
+      "finding": "SegurancaComponent is listed as calling all three main components (Transferencia, Conta, Historico) but none of these components declare SegurancaComponent in their depends_on or dependents lists",
+      "required_action": "Either add SegurancaComponent to each component's depends_on list (indicating they call it for JWT validation) or remove the dependency from SegurancaComponent's profile if it's passive validation",
+      "status": "New"
+    },
+    {
+      "id": "R-04",
+      "severity": "Major",
+      "location": "aidlc/spaces/default/intents/261203-api-transferencias/inception/domain-design/components.md > HistoricoComponent responsibilities",
+      "finding": "HistoricoComponent responsibilities mention \"Suportar filtros por período e status\" but traceability shows US2.1/US2.2 (filtering stories) are marked as GAP for \"Could-have, não incluído na primeira versão\"",
+      "required_action": "Clarify whether filtering support is part of MVP or future scope; if part of MVP, update traceability; if future scope, remove filtering from responsibilities",
+      "status": "New"
+    },
+    {
+      "id": "R-05",
+      "severity": "Minor",
+      "location": "aidlc/spaces/default/intents/261203-api-transferencias/inception/domain-design/components.md > ValidaçãoComponent responsibilities",
+      "finding": "ValidaçãoComponent verifies account existence but doesn't explicitly declare ContaComponent in its depends_on despite querying account data",
+      "required_action": "Add ContaComponent to ValidaçãoComponent's depends_on to make the dependency explicit",
+      "status": "New"
+    },
+    {
+      "id": "R-06",
+      "severity": "Minor",
+      "location": "aidlc/spaces/default/intents/261203-api-transferencias/inception/domain-design/components.md > ContaComponent external dependencies",
+      "finding": "ContaComponent lists PostgreSQL but doesn't clarify if it's used for both balance queries (read) and balance updates (write)",
+      "required_action": "Clarify PostgreSQL usage in the purpose field to indicate read/write operations",
+      "status": "New"
+    }
+  ],
+  "derived_findings": [
+    {
+      "id": "R-01",
+      "severity": "Critical",
+      "location": "aidlc/spaces/default/intents/261203-api-transferencias/inception/domain-design/components.md > TransferenciaComponent references Conta",
+      "finding": "The component's entity definition references Conta entity but doesn't declare ContaComponent as a dependency in the depends_on section",
+      "required_action": "Add ContaComponent to TransferenciaComponent's depends_on list to reflect that it queries account existence",
+      "status": "New",
+      "introduced_in_review": true
+    },
+    {
+      "id": "R-02",
+      "severity": "Major",
+      "location": "aidlc/spaces/default/intents/261203-api-transferencias/inception/domain-design/components.md > HistoricoComponent references Transferencia",
+      "finding": "HistoricoComponent references TransferenciaEntity but TransferenciaComponent doesn't expose any method to look up Historico by transfer_id; creates asymmetric dependency without clear contract",
+      "required_action": "Add HistoricoComponent to TransferenciaComponent's dependents to reflect that it records transactions, or clarify the relationship direction in the component summary",
+      "status": "New",
+      "introduced_in_review": true
+    },
+    {
+      "id": "R-03",
+      "severity": "Major",
+      "location": "aidlc/spaces/default/intents/261203-api-transferencias/inception/domain-design/components.md > SegurancaComponent dependency chain",
+      "finding": "SegurancaComponent is listed as calling all three main components (Transferencia, Conta, Historico) but none of these components declare SegurancaComponent in their depends_on or dependents lists",
+      "required_action": "Either add SegurancaComponent to each component's depends_on list (indicating they call it for JWT validation) or remove the dependency from SegurancaComponent's profile if it's passive validation",
+      "status": "New",
+      "introduced_in_review": true
+    },
+    {
+      "id": "R-04",
+      "severity": "Major",
+      "location": "aidlc/spaces/default/intents/261203-api-transferencias/inception/domain-design/components.md > HistoricoComponent responsibilities",
+      "finding": "HistoricoComponent responsibilities mention \"Suportar filtros por período e status\" but traceability shows US2.1/US2.2 (filtering stories) are marked as GAP for \"Could-have, não incluído na primeira versão\"",
+      "required_action": "Clarify whether filtering support is part of MVP or future scope; if part of MVP, update traceability; if future scope, remove filtering from responsibilities",
+      "status": "New",
+      "introduced_in_review": true
+    },
+    {
+      "id": "R-05",
+      "severity": "Minor",
+      "location": "aidlc/spaces/default/intents/261203-api-transferencias/inception/domain-design/components.md > ValidaçãoComponent responsibilities",
+      "finding": "ValidaçãoComponent verifies account existence but doesn't explicitly declare ContaComponent in its depends_on despite querying account data",
+      "required_action": "Add ContaComponent to ValidaçãoComponent's depends_on to make the dependency explicit",
+      "status": "New",
+      "introduced_in_review": true
+    },
+    {
+      "id": "R-06",
+      "severity": "Minor",
+      "location": "aidlc/spaces/default/intents/261203-api-transferencias/inception/domain-design/components.md > ContaComponent external dependencies",
+      "finding": "ContaComponent lists PostgreSQL but doesn't clarify if it's used for both balance queries (read) and balance updates (write)",
+      "required_action": "Clarify PostgreSQL usage in the purpose field to indicate read/write operations",
+      "status": "New",
+      "introduced_in_review": true
+    }
+  ],
+  "body": "## Review\n\n**Verdict:** NOT-READY\n**Reviewer:** aidlc-architecture-reviewer-agent\n**Date:** 2026-12-04T11:08:53Z\n**Iteration:** 1\n**Verdict Dictated:** no\n\n### Findings\n\n**Prior findings**\n\n| ID | Now | Severity | Note |\n|---|---|---|---|\n\n**New findings**\n\n| Severity | Location | Finding | Required action |\n|---|---|---|---|\n| Critical | aidlc/spaces/default/intents/261203-api-transferencias/inception/domain-design/components.md > TransferenciaComponent references Conta | The component's entity definition references Conta entity but doesn't declare ContaComponent as a dependency in the depends_on section | Add ContaComponent to TransferenciaComponent's depends_on list to reflect that it queries account existence |\n| Major | aidlc/spaces/default/intents/261203-api-transferencias/inception/domain-design/components.md > HistoricoComponent references Transferencia | HistoricoComponent references TransferenciaEntity but TransferenciaComponent doesn't expose any method to look up Historico by transfer_id; creates asymmetric dependency without clear contract | Add HistoricoComponent to TransferenciaComponent's dependents to reflect that it records transactions, or clarify the relationship direction in the component summary |\n| Major | aidlc/spaces/default/intents/261203-api-transferencias/inception/domain-design/components.md > SegurancaComponent dependency chain | SegurancaComponent is listed as calling all three main components (Transferencia, Conta, Historico) but none of these components declare SegurancaComponent in their depends_on or dependents lists | Either add SegurancaComponent to each component's depends_on list (indicating they call it for JWT validation) or remove the dependency from SegurancaComponent's profile if it's passive validation |\n| Major | aidlc/spaces/default/intents/261203-api-transferencias/inception/domain-design/components.md > HistoricoComponent responsibilities | HistoricoComponent responsibilities mention \"Suportar filtros por período e status\" but traceability shows US2.1/US2.2 (filtering stories) are marked as GAP for \"Could-have, não incluído na primeira versão\" | Clarify whether filtering support is part of MVP or future scope; if part of MVP, update traceability; if future scope, remove filtering from responsibilities |\n| Minor | aidlc/spaces/default/intents/261203-api-transferencias/inception/domain-design/components.md > ValidaçãoComponent responsibilities | ValidaçãoComponent verifies account existence but doesn't explicitly declare ContaComponent in its depends_on despite querying account data | Add ContaComponent to ValidaçãoComponent's depends_on to make the dependency explicit |\n| Minor | aidlc/spaces/default/intents/261203-api-transferencias/inception/domain-design/components.md > ContaComponent external dependencies | ContaComponent lists PostgreSQL but doesn't clarify if it's used for both balance queries (read) and balance updates (write) | Clarify PostgreSQL usage in the purpose field to indicate read/write operations |\n\n### Validation Tool Results\n\nN/A - no validation tools listed for this stage\n\n### Summary\n\nThe component decomposition is generally sound with clear boundaries and well-documented ADRs. However, there are critical dependency inconsistencies that need to be resolved before architecture can be considered ready. The TransferenciaComponent and ValidaçãoComponent don't declare their dependency on ContaComponent despite querying account data, and the historical component relationship with transfer_id isn't properly balanced. Additionally, SegurancaComponent's cross-cutting nature isn't properly modeled in the dependency graph. These issues need to be addressed to ensure the architecture can be implemented without ambiguity.",
+  "recorded_at": "2026-12-04T11:10:31Z"
+}

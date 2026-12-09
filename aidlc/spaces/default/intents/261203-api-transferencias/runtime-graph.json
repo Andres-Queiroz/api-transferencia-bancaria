@@ -1,0 +1,1003 @@
+{
+  "workflow_id": "2026-12-03T03:30:11Z",
+  "scope": "express",
+  "started_at": "2026-12-03T03:30:11Z",
+  "stages": [
+    {
+      "stage_slug": "workspace-scaffold",
+      "started_at": "2026-12-03T03:30:11Z",
+      "completed_at": "2026-12-03T03:30:12Z",
+      "agent": "orchestrator",
+      "memory_path": "aidlc/spaces/default/intents/261203-api-transferencias/initialization/workspace-scaffold/memory.md",
+      "memory_entries": null,
+      "memory_breakdown": null,
+      "sensor_firings": [],
+      "outcome": "approved",
+      "learnings_captured": {
+        "from_orchestrator": 0,
+        "from_user_addition": 0
+      }
+    },
+    {
+      "stage_slug": "workspace-detection",
+      "started_at": "2026-12-03T03:30:12Z",
+      "completed_at": "2026-12-03T03:30:12Z",
+      "agent": "orchestrator",
+      "memory_path": "aidlc/spaces/default/intents/261203-api-transferencias/initialization/workspace-detection/memory.md",
+      "memory_entries": null,
+      "memory_breakdown": null,
+      "sensor_firings": [],
+      "outcome": "approved",
+      "learnings_captured": {
+        "from_orchestrator": 0,
+        "from_user_addition": 0
+      }
+    },
+    {
+      "stage_slug": "state-init",
+      "started_at": "2026-12-03T03:30:12Z",
+      "completed_at": "2026-12-03T03:30:12Z",
+      "agent": "orchestrator",
+      "memory_path": "aidlc/spaces/default/intents/261203-api-transferencias/initialization/state-init/memory.md",
+      "memory_entries": null,
+      "memory_breakdown": null,
+      "sensor_firings": [],
+      "outcome": "approved",
+      "learnings_captured": {
+        "from_orchestrator": 0,
+        "from_user_addition": 0
+      }
+    },
+    {
+      "stage_slug": "intent-capture",
+      "started_at": "2026-12-03T03:30:12Z",
+      "completed_at": "2026-12-03T04:08:05Z",
+      "agent": "aidlc-product-agent",
+      "memory_path": "aidlc/spaces/default/intents/261203-api-transferencias/ideation/intent-capture/memory.md",
+      "memory_entries": 0,
+      "memory_breakdown": {
+        "interpretations": 0,
+        "deviations": 0,
+        "tradeoffs": 0,
+        "open_questions": 0
+      },
+      "sensor_firings": [
+        {
+          "id": "claim-sources",
+          "fire_id": "b7c2abf7",
+          "result": "failed",
+          "ts": "2026-12-03T03:48:48Z",
+          "detail_path": "aidlc/spaces/default/intents/261203-api-transferencias/.aidlc-engine/sensors/intent-capture/claim-sources-b7c2abf7.md"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "c81bd577",
+          "result": "passed",
+          "ts": "2026-12-03T03:48:49Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "9378cb9e",
+          "result": "passed",
+          "ts": "2026-12-03T03:48:50Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "629092c1",
+          "result": "passed",
+          "ts": "2026-12-03T03:48:52Z"
+        },
+        {
+          "id": "upstream-coverage",
+          "fire_id": "aa4d077f",
+          "result": "passed",
+          "ts": "2026-12-03T03:48:53Z"
+        },
+        {
+          "id": "claim-sources",
+          "fire_id": "a62311fa",
+          "result": "failed",
+          "ts": "2026-12-03T03:59:21Z",
+          "detail_path": "aidlc/spaces/default/intents/261203-api-transferencias/.aidlc-engine/sensors/intent-capture/claim-sources-a62311fa.md"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "b1db703e",
+          "result": "passed",
+          "ts": "2026-12-03T03:59:22Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "238624ad",
+          "result": "passed",
+          "ts": "2026-12-03T03:59:23Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "f44d2628",
+          "result": "passed",
+          "ts": "2026-12-03T03:59:25Z"
+        },
+        {
+          "id": "upstream-coverage",
+          "fire_id": "53a68912",
+          "result": "passed",
+          "ts": "2026-12-03T03:59:26Z"
+        },
+        {
+          "id": "claim-sources",
+          "fire_id": "a0553aba",
+          "result": "failed",
+          "ts": "2026-12-03T04:02:34Z",
+          "detail_path": "aidlc/spaces/default/intents/261203-api-transferencias/.aidlc-engine/sensors/intent-capture/claim-sources-a0553aba.md"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "4849b305",
+          "result": "passed",
+          "ts": "2026-12-03T04:02:35Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "7e8eb46a",
+          "result": "passed",
+          "ts": "2026-12-03T04:02:36Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "c905d27b",
+          "result": "passed",
+          "ts": "2026-12-03T04:02:37Z"
+        },
+        {
+          "id": "upstream-coverage",
+          "fire_id": "18b32907",
+          "result": "passed",
+          "ts": "2026-12-03T04:02:39Z"
+        },
+        {
+          "id": "claim-sources",
+          "fire_id": "534ab78d",
+          "result": "passed",
+          "ts": "2026-12-03T04:06:41Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "d4489be2",
+          "result": "passed",
+          "ts": "2026-12-03T04:06:42Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "2525788a",
+          "result": "passed",
+          "ts": "2026-12-03T04:06:43Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "57e7550c",
+          "result": "passed",
+          "ts": "2026-12-03T04:06:45Z"
+        },
+        {
+          "id": "upstream-coverage",
+          "fire_id": "ea58fd8e",
+          "result": "passed",
+          "ts": "2026-12-03T04:06:46Z"
+        }
+      ],
+      "outcome": "approved",
+      "learnings_captured": {
+        "from_orchestrator": 0,
+        "from_user_addition": 0
+      }
+    },
+    {
+      "stage_slug": "market-research",
+      "started_at": "2026-12-03T04:08:06Z",
+      "completed_at": null,
+      "agent": "aidlc-product-agent",
+      "memory_path": "aidlc/spaces/default/intents/261203-api-transferencias/ideation/market-research/memory.md",
+      "memory_entries": 0,
+      "memory_breakdown": {
+        "interpretations": 0,
+        "deviations": 0,
+        "tradeoffs": 0,
+        "open_questions": 0
+      },
+      "sensor_firings": [],
+      "outcome": "pending",
+      "learnings_captured": null
+    },
+    {
+      "stage_slug": "feasibility",
+      "started_at": "2026-12-03T04:12:21Z",
+      "completed_at": "2026-12-03T04:27:00Z",
+      "agent": "aidlc-architect-agent",
+      "memory_path": "aidlc/spaces/default/intents/261203-api-transferencias/ideation/feasibility/memory.md",
+      "memory_entries": 0,
+      "memory_breakdown": {
+        "interpretations": 0,
+        "deviations": 0,
+        "tradeoffs": 0,
+        "open_questions": 0
+      },
+      "sensor_firings": [
+        {
+          "id": "required-sections",
+          "fire_id": "f15d88f1",
+          "result": "passed",
+          "ts": "2026-12-03T04:24:52Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "ff1e1c19",
+          "result": "passed",
+          "ts": "2026-12-03T04:24:53Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "791ce2c9",
+          "result": "passed",
+          "ts": "2026-12-03T04:24:54Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "29dae5b9",
+          "result": "passed",
+          "ts": "2026-12-03T04:24:55Z"
+        },
+        {
+          "id": "upstream-coverage",
+          "fire_id": "172b29b5",
+          "result": "failed",
+          "ts": "2026-12-03T04:24:56Z",
+          "detail_path": "aidlc/spaces/default/intents/261203-api-transferencias/.aidlc-engine/sensors/feasibility/upstream-coverage-172b29b5.md"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "0e66e236",
+          "result": "passed",
+          "ts": "2026-12-03T04:25:48Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "57782462",
+          "result": "passed",
+          "ts": "2026-12-03T04:25:49Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "22510123",
+          "result": "passed",
+          "ts": "2026-12-03T04:25:51Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "3aa69b9d",
+          "result": "passed",
+          "ts": "2026-12-03T04:25:52Z"
+        },
+        {
+          "id": "upstream-coverage",
+          "fire_id": "63337102",
+          "result": "passed",
+          "ts": "2026-12-03T04:25:53Z"
+        }
+      ],
+      "outcome": "approved",
+      "learnings_captured": {
+        "from_orchestrator": 0,
+        "from_user_addition": 0
+      }
+    },
+    {
+      "stage_slug": "scope-definition",
+      "started_at": "2026-12-03T04:27:00Z",
+      "completed_at": "2026-12-03T04:37:46Z",
+      "agent": "aidlc-product-agent",
+      "memory_path": "aidlc/spaces/default/intents/261203-api-transferencias/ideation/scope-definition/memory.md",
+      "memory_entries": 0,
+      "memory_breakdown": {
+        "interpretations": 0,
+        "deviations": 0,
+        "tradeoffs": 0,
+        "open_questions": 0
+      },
+      "sensor_firings": [
+        {
+          "id": "required-sections",
+          "fire_id": "a5cb8254",
+          "result": "passed",
+          "ts": "2026-12-03T04:34:42Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "cadc30a6",
+          "result": "passed",
+          "ts": "2026-12-03T04:34:43Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "73538e63",
+          "result": "passed",
+          "ts": "2026-12-03T04:34:44Z"
+        },
+        {
+          "id": "upstream-coverage",
+          "fire_id": "d22e013e",
+          "result": "failed",
+          "ts": "2026-12-03T04:34:45Z",
+          "detail_path": "aidlc/spaces/default/intents/261203-api-transferencias/.aidlc-engine/sensors/scope-definition/upstream-coverage-d22e013e.md"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "9175ac20",
+          "result": "passed",
+          "ts": "2026-12-03T04:35:32Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "d69a9d31",
+          "result": "passed",
+          "ts": "2026-12-03T04:35:33Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "dac900b0",
+          "result": "passed",
+          "ts": "2026-12-03T04:35:34Z"
+        },
+        {
+          "id": "upstream-coverage",
+          "fire_id": "fb96a98d",
+          "result": "passed",
+          "ts": "2026-12-03T04:35:35Z"
+        }
+      ],
+      "outcome": "approved",
+      "learnings_captured": {
+        "from_orchestrator": 0,
+        "from_user_addition": 0
+      }
+    },
+    {
+      "stage_slug": "team-formation",
+      "started_at": "2026-12-03T04:37:47Z",
+      "completed_at": null,
+      "agent": "aidlc-delivery-agent",
+      "memory_path": "aidlc/spaces/default/intents/261203-api-transferencias/ideation/team-formation/memory.md",
+      "memory_entries": 0,
+      "memory_breakdown": {
+        "interpretations": 0,
+        "deviations": 0,
+        "tradeoffs": 0,
+        "open_questions": 0
+      },
+      "sensor_firings": [],
+      "outcome": "pending",
+      "learnings_captured": null
+    },
+    {
+      "stage_slug": "rough-mockups",
+      "started_at": "2026-12-03T04:38:53Z",
+      "completed_at": null,
+      "agent": "aidlc-design-agent",
+      "memory_path": "aidlc/spaces/default/intents/261203-api-transferencias/ideation/rough-mockups/memory.md",
+      "memory_entries": 0,
+      "memory_breakdown": {
+        "interpretations": 0,
+        "deviations": 0,
+        "tradeoffs": 0,
+        "open_questions": 0
+      },
+      "sensor_firings": [],
+      "outcome": "pending",
+      "learnings_captured": null
+    },
+    {
+      "stage_slug": "approval-handoff",
+      "started_at": "2026-12-03T04:39:41Z",
+      "completed_at": "2026-12-04T00:37:29Z",
+      "agent": "aidlc-delivery-agent",
+      "memory_path": "aidlc/spaces/default/intents/261203-api-transferencias/ideation/approval-handoff/memory.md",
+      "memory_entries": 0,
+      "memory_breakdown": {
+        "interpretations": 0,
+        "deviations": 0,
+        "tradeoffs": 0,
+        "open_questions": 0
+      },
+      "sensor_firings": [
+        {
+          "id": "required-sections",
+          "fire_id": "7e5d843e",
+          "result": "passed",
+          "ts": "2026-12-04T00:24:59Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "64e746a6",
+          "result": "passed",
+          "ts": "2026-12-04T00:25:01Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "92b53e41",
+          "result": "passed",
+          "ts": "2026-12-04T00:25:02Z"
+        },
+        {
+          "id": "upstream-coverage",
+          "fire_id": "29f290cb",
+          "result": "failed",
+          "ts": "2026-12-04T00:25:03Z",
+          "detail_path": "aidlc/spaces/default/intents/261203-api-transferencias/.aidlc-engine/sensors/approval-handoff/upstream-coverage-29f290cb.md"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "5e597594",
+          "result": "passed",
+          "ts": "2026-12-04T00:35:44Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "71bd73da",
+          "result": "passed",
+          "ts": "2026-12-04T00:35:45Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "19efdf96",
+          "result": "passed",
+          "ts": "2026-12-04T00:35:46Z"
+        },
+        {
+          "id": "upstream-coverage",
+          "fire_id": "4b410b5b",
+          "result": "passed",
+          "ts": "2026-12-04T00:35:48Z"
+        }
+      ],
+      "outcome": "approved",
+      "learnings_captured": {
+        "from_orchestrator": 0,
+        "from_user_addition": 0
+      }
+    },
+    {
+      "stage_slug": "practices-discovery",
+      "started_at": "2026-12-04T00:37:29Z",
+      "completed_at": "2026-12-04T01:15:42Z",
+      "agent": "aidlc-pipeline-deploy-agent",
+      "memory_path": "aidlc/spaces/default/intents/261203-api-transferencias/inception/practices-discovery/memory.md",
+      "memory_entries": 0,
+      "memory_breakdown": {
+        "interpretations": 0,
+        "deviations": 0,
+        "tradeoffs": 0,
+        "open_questions": 0
+      },
+      "sensor_firings": [
+        {
+          "id": "required-sections",
+          "fire_id": "3e5cf177",
+          "result": "passed",
+          "ts": "2026-12-04T01:07:31Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "440a1f77",
+          "result": "passed",
+          "ts": "2026-12-04T01:07:32Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "ef5a8c4c",
+          "result": "passed",
+          "ts": "2026-12-04T01:07:33Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "6978ee8c",
+          "result": "passed",
+          "ts": "2026-12-04T01:07:35Z"
+        },
+        {
+          "id": "upstream-coverage",
+          "fire_id": "51ff7b5a",
+          "result": "passed",
+          "ts": "2026-12-04T01:07:36Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "f1974dd4",
+          "result": "passed",
+          "ts": "2026-12-04T01:14:24Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "cf6c1d04",
+          "result": "passed",
+          "ts": "2026-12-04T01:14:25Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "c89a6d13",
+          "result": "passed",
+          "ts": "2026-12-04T01:14:26Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "23fd0c7c",
+          "result": "passed",
+          "ts": "2026-12-04T01:14:27Z"
+        },
+        {
+          "id": "upstream-coverage",
+          "fire_id": "84079702",
+          "result": "passed",
+          "ts": "2026-12-04T01:14:28Z"
+        }
+      ],
+      "outcome": "approved",
+      "learnings_captured": {
+        "from_orchestrator": 0,
+        "from_user_addition": 0
+      }
+    },
+    {
+      "stage_slug": "requirements-analysis",
+      "started_at": "2026-12-04T01:15:42Z",
+      "completed_at": "2026-12-04T02:07:06Z",
+      "agent": "aidlc-product-agent",
+      "memory_path": "aidlc/spaces/default/intents/261203-api-transferencias/inception/requirements-analysis/memory.md",
+      "memory_entries": 0,
+      "memory_breakdown": {
+        "interpretations": 0,
+        "deviations": 0,
+        "tradeoffs": 0,
+        "open_questions": 0
+      },
+      "sensor_firings": [
+        {
+          "id": "required-sections",
+          "fire_id": "63d9c422",
+          "result": "passed",
+          "ts": "2026-12-04T01:25:47Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "b03db5b6",
+          "result": "passed",
+          "ts": "2026-12-04T01:25:48Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "1d61f08f",
+          "result": "passed",
+          "ts": "2026-12-04T01:25:49Z"
+        },
+        {
+          "id": "upstream-coverage",
+          "fire_id": "d6f156c3",
+          "result": "passed",
+          "ts": "2026-12-04T01:25:50Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "1f21576c",
+          "result": "passed",
+          "ts": "2026-12-04T01:42:59Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "948ab4a3",
+          "result": "passed",
+          "ts": "2026-12-04T01:43:00Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "3264222d",
+          "result": "passed",
+          "ts": "2026-12-04T01:43:01Z"
+        },
+        {
+          "id": "upstream-coverage",
+          "fire_id": "6d76c2ba",
+          "result": "passed",
+          "ts": "2026-12-04T01:43:03Z"
+        }
+      ],
+      "outcome": "approved",
+      "learnings_captured": {
+        "from_orchestrator": 0,
+        "from_user_addition": 0
+      }
+    },
+    {
+      "stage_slug": "user-stories",
+      "started_at": "2026-12-04T02:07:06Z",
+      "completed_at": "2026-12-04T02:32:17Z",
+      "agent": "aidlc-product-agent",
+      "memory_path": "aidlc/spaces/default/intents/261203-api-transferencias/inception/user-stories/memory.md",
+      "memory_entries": 0,
+      "memory_breakdown": {
+        "interpretations": 0,
+        "deviations": 0,
+        "tradeoffs": 0,
+        "open_questions": 0
+      },
+      "sensor_firings": [
+        {
+          "id": "required-sections",
+          "fire_id": "aa318cc2",
+          "result": "passed",
+          "ts": "2026-12-04T02:12:44Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "8dc3dc3f",
+          "result": "passed",
+          "ts": "2026-12-04T02:12:46Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "c79a009a",
+          "result": "passed",
+          "ts": "2026-12-04T02:12:47Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "2f463c83",
+          "result": "passed",
+          "ts": "2026-12-04T02:12:48Z"
+        },
+        {
+          "id": "upstream-coverage",
+          "fire_id": "9ef7b40c",
+          "result": "passed",
+          "ts": "2026-12-04T02:12:49Z"
+        },
+        {
+          "id": "traceability",
+          "fire_id": "9873d2b8",
+          "result": "failed",
+          "ts": "2026-12-04T02:12:50Z",
+          "detail_path": "aidlc/spaces/default/intents/261203-api-transferencias/.aidlc-engine/sensors/user-stories/traceability-9873d2b8.md"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "d03b0a47",
+          "result": "passed",
+          "ts": "2026-12-04T02:28:15Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "d55830ea",
+          "result": "passed",
+          "ts": "2026-12-04T02:28:17Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "98dc4037",
+          "result": "passed",
+          "ts": "2026-12-04T02:28:18Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "42b7b5e9",
+          "result": "passed",
+          "ts": "2026-12-04T02:28:19Z"
+        },
+        {
+          "id": "upstream-coverage",
+          "fire_id": "59dc2427",
+          "result": "passed",
+          "ts": "2026-12-04T02:28:20Z"
+        },
+        {
+          "id": "traceability",
+          "fire_id": "e6409fbc",
+          "result": "failed",
+          "ts": "2026-12-04T02:28:22Z",
+          "detail_path": "aidlc/spaces/default/intents/261203-api-transferencias/.aidlc-engine/sensors/user-stories/traceability-e6409fbc.md"
+        }
+      ],
+      "outcome": "approved",
+      "learnings_captured": {
+        "from_orchestrator": 0,
+        "from_user_addition": 0
+      }
+    },
+    {
+      "stage_slug": "refined-mockups",
+      "started_at": "2026-12-04T02:32:17Z",
+      "completed_at": "2026-12-04T10:50:45Z",
+      "agent": "aidlc-design-agent",
+      "memory_path": "aidlc/spaces/default/intents/261203-api-transferencias/inception/refined-mockups/memory.md",
+      "memory_entries": 0,
+      "memory_breakdown": {
+        "interpretations": 0,
+        "deviations": 0,
+        "tradeoffs": 0,
+        "open_questions": 0
+      },
+      "sensor_firings": [
+        {
+          "id": "required-sections",
+          "fire_id": "e14dfd06",
+          "result": "passed",
+          "ts": "2026-12-04T02:35:06Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "d07b6864",
+          "result": "passed",
+          "ts": "2026-12-04T02:35:07Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "85d317c3",
+          "result": "passed",
+          "ts": "2026-12-04T02:35:08Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "1928291f",
+          "result": "passed",
+          "ts": "2026-12-04T02:35:08Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "b270b438",
+          "result": "passed",
+          "ts": "2026-12-04T02:35:09Z"
+        },
+        {
+          "id": "upstream-coverage",
+          "fire_id": "9c86baed",
+          "result": "passed",
+          "ts": "2026-12-04T02:35:09Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "f9328ac9",
+          "result": "passed",
+          "ts": "2026-12-04T04:30:31Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "69c34fef",
+          "result": "passed",
+          "ts": "2026-12-04T04:30:32Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "66a9f000",
+          "result": "passed",
+          "ts": "2026-12-04T04:30:32Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "6217e865",
+          "result": "passed",
+          "ts": "2026-12-04T04:30:33Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "af25fa26",
+          "result": "passed",
+          "ts": "2026-12-04T04:30:33Z"
+        },
+        {
+          "id": "upstream-coverage",
+          "fire_id": "9d42c8a7",
+          "result": "passed",
+          "ts": "2026-12-04T04:30:34Z"
+        }
+      ],
+      "outcome": "approved",
+      "learnings_captured": {
+        "from_orchestrator": 0,
+        "from_user_addition": 0
+      }
+    },
+    {
+      "stage_slug": "domain-design",
+      "started_at": "2026-12-04T10:50:45Z",
+      "completed_at": "2026-12-04T11:26:21Z",
+      "agent": "aidlc-architect-agent",
+      "memory_path": "aidlc/spaces/default/intents/261203-api-transferencias/inception/domain-design/memory.md",
+      "memory_entries": 0,
+      "memory_breakdown": {
+        "interpretations": 0,
+        "deviations": 0,
+        "tradeoffs": 0,
+        "open_questions": 0
+      },
+      "sensor_firings": [
+        {
+          "id": "required-sections",
+          "fire_id": "1774a3dc",
+          "result": "passed",
+          "ts": "2026-12-04T11:08:03Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "95540073",
+          "result": "passed",
+          "ts": "2026-12-04T11:08:04Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "453cf04c",
+          "result": "passed",
+          "ts": "2026-12-04T11:08:05Z"
+        },
+        {
+          "id": "upstream-coverage",
+          "fire_id": "b613e5eb",
+          "result": "passed",
+          "ts": "2026-12-04T11:08:05Z"
+        },
+        {
+          "id": "traceability",
+          "fire_id": "14be107f",
+          "result": "failed",
+          "ts": "2026-12-04T11:08:06Z",
+          "detail_path": "aidlc/spaces/default/intents/261203-api-transferencias/.aidlc-engine/sensors/domain-design/traceability-14be107f.md"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "745a1093",
+          "result": "passed",
+          "ts": "2026-12-04T11:11:00Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "352bd62d",
+          "result": "passed",
+          "ts": "2026-12-04T11:11:01Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "7e5f8011",
+          "result": "passed",
+          "ts": "2026-12-04T11:11:01Z"
+        },
+        {
+          "id": "upstream-coverage",
+          "fire_id": "f8d78f16",
+          "result": "passed",
+          "ts": "2026-12-04T11:11:02Z"
+        },
+        {
+          "id": "traceability",
+          "fire_id": "a8e5dc81",
+          "result": "failed",
+          "ts": "2026-12-04T11:11:03Z",
+          "detail_path": "aidlc/spaces/default/intents/261203-api-transferencias/.aidlc-engine/sensors/domain-design/traceability-a8e5dc81.md"
+        }
+      ],
+      "outcome": "approved",
+      "learnings_captured": {
+        "from_orchestrator": 0,
+        "from_user_addition": 0
+      }
+    },
+    {
+      "stage_slug": "units-generation",
+      "started_at": "2026-12-04T11:26:21Z",
+      "completed_at": null,
+      "agent": "aidlc-architect-agent",
+      "memory_path": "aidlc/spaces/default/intents/261203-api-transferencias/inception/units-generation/memory.md",
+      "memory_entries": 0,
+      "memory_breakdown": {
+        "interpretations": 0,
+        "deviations": 0,
+        "tradeoffs": 0,
+        "open_questions": 0
+      },
+      "sensor_firings": [],
+      "outcome": "pending",
+      "learnings_captured": null
+    },
+    {
+      "stage_slug": "contract-design",
+      "started_at": "2026-12-04T11:31:40Z",
+      "completed_at": null,
+      "agent": "aidlc-architect-agent",
+      "memory_path": "aidlc/spaces/default/intents/261203-api-transferencias/inception/contract-design/memory.md",
+      "memory_entries": 0,
+      "memory_breakdown": {
+        "interpretations": 0,
+        "deviations": 0,
+        "tradeoffs": 0,
+        "open_questions": 0
+      },
+      "sensor_firings": [
+        {
+          "id": "required-sections",
+          "fire_id": "ad65f275",
+          "result": "passed",
+          "ts": "2026-12-04T11:34:22Z"
+        },
+        {
+          "id": "upstream-coverage",
+          "fire_id": "34f4b288",
+          "result": "passed",
+          "ts": "2026-12-04T11:34:22Z"
+        }
+      ],
+      "outcome": "pending",
+      "learnings_captured": null
+    },
+    {
+      "stage_slug": "code-generation",
+      "started_at": "2026-12-04T11:36:07Z",
+      "completed_at": "2026-12-05T04:05:28Z",
+      "agent": "aidlc-developer-agent",
+      "memory_path": "aidlc/spaces/default/intents/261203-api-transferencias/construction/code-generation/memory.md",
+      "memory_entries": null,
+      "memory_breakdown": null,
+      "sensor_firings": [],
+      "outcome": "approved",
+      "learnings_captured": {
+        "from_orchestrator": 0,
+        "from_user_addition": 0
+      }
+    },
+    {
+      "stage_slug": "build-and-test",
+      "started_at": "2026-12-05T04:05:28Z",
+      "completed_at": "2026-12-05T04:19:10Z",
+      "agent": "aidlc-quality-agent",
+      "memory_path": "aidlc/spaces/default/intents/261203-api-transferencias/construction/build-and-test/memory.md",
+      "memory_entries": null,
+      "memory_breakdown": null,
+      "sensor_firings": [],
+      "outcome": "approved",
+      "learnings_captured": {
+        "from_orchestrator": 0,
+        "from_user_addition": 0
+      }
+    },
+    {
+      "stage_slug": "deployment-pipeline",
+      "started_at": "2026-12-05T04:19:10Z",
+      "completed_at": null,
+      "agent": "aidlc-pipeline-deploy-agent",
+      "memory_path": "aidlc/spaces/default/intents/261203-api-transferencias/operation/deployment-pipeline/memory.md",
+      "memory_entries": null,
+      "memory_breakdown": null,
+      "sensor_firings": [],
+      "outcome": "pending",
+      "learnings_captured": null
+    },
+    {
+      "stage_slug": "deployment-execution",
+      "started_at": "2026-12-05T04:21:53Z",
+      "completed_at": null,
+      "agent": "aidlc-pipeline-deploy-agent",
+      "memory_path": "aidlc/spaces/default/intents/261203-api-transferencias/operation/deployment-execution/memory.md",
+      "memory_entries": null,
+      "memory_breakdown": null,
+      "sensor_firings": [],
+      "outcome": "pending",
+      "learnings_captured": null
+    },
+    {
+      "stage_slug": "observability-setup",
+      "started_at": "2026-12-05T04:22:49Z",
+      "completed_at": null,
+      "agent": "aidlc-operations-agent",
+      "memory_path": "aidlc/spaces/default/intents/261203-api-transferencias/operation/observability-setup/memory.md",
+      "memory_entries": null,
+      "memory_breakdown": null,
+      "sensor_firings": [],
+      "outcome": "pending",
+      "learnings_captured": null
+    }
+  ]
+}

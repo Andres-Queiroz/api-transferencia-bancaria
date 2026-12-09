@@ -1,0 +1,30 @@
+2026-12-03T03:38:25Z	active stage intent-capture has an unanswered question; allowing the stop (pending-question carve-out)
+2026-12-03T03:40:05Z	active stage intent-capture has an unanswered question; allowing the stop (pending-question carve-out)
+2026-12-03T03:43:49Z	active stage intent-capture has an unanswered question; allowing the stop (pending-question carve-out)
+2026-12-03T03:47:39Z	active stage intent-capture has an unanswered question; allowing the stop (pending-question carve-out)
+2026-12-03T04:00:10Z	current stage intent-capture is awaiting approval or being revised; allowing the stop (human-wait carve-out)
+2026-12-03T04:07:19Z	current stage intent-capture is awaiting approval or being revised; allowing the stop (human-wait carve-out)
+2026-12-03T04:08:51Z	an attended run with nothing on record waiting on the person; allowing the stop (attended-run carve-out)
+2026-12-03T04:13:09Z	an attended run with nothing on record waiting on the person; allowing the stop (attended-run carve-out)
+2026-12-03T04:20:10Z	active stage feasibility has an unanswered question; allowing the stop (pending-question carve-out)
+2026-12-03T04:26:36Z	current stage feasibility is awaiting approval or being revised; allowing the stop (human-wait carve-out)
+2026-12-03T04:28:25Z	an attended run with nothing on record waiting on the person; allowing the stop (attended-run carve-out)
+2026-12-03T04:31:20Z	active stage scope-definition has an unanswered question; allowing the stop (pending-question carve-out)
+2026-12-03T04:36:23Z	current stage scope-definition is awaiting approval or being revised; allowing the stop (human-wait carve-out)
+2026-12-04T00:26:13Z	the engine's last step ended the turn; allowing the stop before the next probe
+2026-12-04T00:31:36Z	active guard-recovery question is waiting on the human; allowing the stop before the shared next probe
+2026-12-04T00:36:25Z	the engine's last step ended the turn; allowing the stop before the next probe
+2026-12-04T01:08:38Z	the engine's last step ended the turn; allowing the stop before the next probe
+2026-12-04T01:09:30Z	active guard-recovery question is waiting on the human; allowing the stop before the shared next probe
+2026-12-04T01:14:46Z	current stage practices-discovery is awaiting approval or being revised; allowing the stop (human-wait carve-out)
+2026-12-04T01:26:06Z	the engine's last step ended the turn; allowing the stop before the next probe
+2026-12-04T01:33:21Z	active guard-recovery question is waiting on the human; allowing the stop before the shared next probe
+2026-12-04T01:43:21Z	current stage requirements-analysis is awaiting approval or being revised; allowing the stop (human-wait carve-out)
+2026-12-04T02:14:10Z	the engine's last step ended the turn; allowing the stop before the next probe
+2026-12-04T02:28:44Z	the engine's last step ended the turn; allowing the stop before the next probe
+2026-12-04T02:35:22Z	the engine's last step ended the turn; allowing the stop before the next probe
+2026-12-04T04:30:50Z	the engine's last step ended the turn; allowing the stop before the next probe
+2026-12-04T10:54:10Z	active stage domain-design has an unanswered question; allowing the stop (pending-question carve-out)
+2026-12-04T11:11:51Z	the engine's last step ended the turn; allowing the stop before the next probe
+2026-12-04T11:21:49Z	an attended run with nothing on record waiting on the person; allowing the stop (attended-run carve-out)
+2026-12-05T04:13:44Z	the engine's last step ended the turn; allowing the stop before the next probe
