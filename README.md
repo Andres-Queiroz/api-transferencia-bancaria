@@ -1,179 +1,79 @@
 # API de Transferências Bancárias
 
-Uma API REST para gerenciamento de transferências entre contas bancárias, construída com Node.js, TypeScript e PostgreSQL.
+API REST demonstrativa para transferências entre contas com dados fictícios. Desenvolvida em Node.js, TypeScript, Express e PostgreSQL. Não integra com bancos reais, Pix ou TED.
 
-## 🚀 Funcionalidades
+## Requisitos
 
-- **Gerenciamento de Contas**: Criação, consulta de saldo e atualização de status
-- **Transferências**: Realização de transferências entre contas com validação de saldo
-- **Histórico**: Consulta de transações por conta ou por período
-- **Exportação**: Exportação de histórico em formato JSON
+- Node.js 18+
+- PostgreSQL 14+
+- npm
 
-## 🛠️ Tecnologias
+## Configuração local
 
-- **Runtime**: Node.js 18+
-- **Linguagem**: TypeScript 5.3+
-- **Framework**: Express.js 4.18+
-- **Banco de Dados**: PostgreSQL 14+
-- **Autenticação**: JWT (JSON Web Token)
-- **Testes**: Jest 29+
+1. Instale dependências:
+   ```bash
+   npm install
+   ```
+2. Crie o banco:
+   ```sql
+   CREATE DATABASE banking;
+   ```
+   Ou via terminal: `createdb banking`.
+3. Execute o schema conectado ao banco `banking`:
+   ```bash
+   psql -d banking -f create-database.sql
+   ```
+4. Copie `.env.example` para `.env` e configure `DATABASE_URL` e `JWT_SECRET`. Use um segredo forte e exclusivo; nunca publique `.env`.
+5. Inicie em desenvolvimento:
+   ```bash
+   npm run dev
+   ```
+6. Verifique `GET http://localhost:3000/health`.
 
-## 📋 Pré-requisitos
+## Build e testes
 
-- Node.js 18 ou superior
-- PostgreSQL 14 ou superior
-- npm ou yarn
-
-## 🏗️ Instalação
-
-1. Clone o repositório:
 ```bash
-git clone <url-do-repositorio>
-cd api-transferencias
-```
-
-2. Instale as dependências:
-```bash
-npm install
-```
-
-3. Configure as variáveis de ambiente:
-```bash
-cp .env.example .env
-```
-
-Edite o arquivo `.env` com suas configurações:
-```
-PORT=3000
-DATABASE_URL=postgresql://usuario:senha@localhost:5432/banking
-JWT_SECRET=seu-segredo-super-secreto-aqui
-JWT_EXPIRATION=1h
-NODE_ENV=development
-```
-
-4. Crie o banco de dados:
-```sql
-CREATE DATABASE banking;
-```
-
-## ▶️ Execução
-
-### Modo Desenvolvimento
-```bash
-npm run dev
-```
-
-### Modo Produção
-```bash
-# Build do projeto
 npm run build
-
-# Execução
-npm start
-```
-
-### Executar Testes
-```bash
 npm test
 ```
 
-### Linter
+Os testes automatizados de serviço usam mocks e não exigem conexão com PostgreSQL. Testes de integração com banco real devem ser executados em ambiente de teste separado. Para executar o teste manual PowerShell, use `./test-api-complete.ps1`; o schema cria contas fictícias `conta-demo-001` e `conta-demo-002` com saldo inicial de demonstração.
+
+## Autenticação
+
+Endpoints protegidos exigem `Authorization: Bearer <token>`. O middleware disponibiliza a função `generateToken(userId, email)` para emissão local de tokens. O projeto é demonstrativo e não contém login, cadastro de usuários nem integração com identidade bancária.
+
+Exemplo de geração de token para desenvolvimento:
 ```bash
-npm run lint
+npx ts-node -e "import { generateToken } from './src/middleware/jwt'; console.log(generateToken('demo-user', 'demo@example.com'))"
 ```
 
-## 📖 API Endpoints
+## Endpoints
 
-### Saúde
-- `GET /health` - Verifica o status da API
+| Método | Endpoint | Proteção | Descrição |
+|---|---|---|---|
+| GET | `/health` | Pública | Estado da API |
+| POST | `/accounts` | Pública (demo) | Cria conta com `{ "id": "conta-1" }` |
+| PATCH | `/accounts/:id` | JWT | Altera status para `ativa` ou `inativa` |
+| GET | `/accounts/:id/balance` | JWT | Consulta saldo |
+| POST | `/transfers` | JWT | Transfere com `{ "account_from": "conta-1", "account_to": "conta-2", "amount": 25.50 }` |
+| GET | `/transfers/:id` | JWT | Consulta transferência |
+| GET | `/transfers?page=1&limit=10` | JWT | Lista transferências |
+| GET | `/accounts/:id/transfers?start_date=YYYY-MM-DD&end_date=YYYY-MM-DD` | JWT | Histórico da conta por período |
+| GET | `/transfers/export?start_date=YYYY-MM-DD&end_date=YYYY-MM-DD` | JWT | Exporta histórico filtrado por período |
 
-### Contas
-- `GET /accounts/:id/balance` - Consultar saldo da conta
-- `POST /accounts` - Criar nova conta (corpo: `{ id: "string" }`)
-- `PATCH /accounts/:id` - Atualizar status da conta (corpo: `{ status: "ativa|inativa" }`)
+## Consistência e regras
 
-### Transferências
-- `POST /transfers` - Criar transferência (corpo: `{ account_from, account_to, amount }`)
-- `GET /transfers/:id` - Consultar transferência por ID
-- `GET /transfers` - Listar todas as transferências (query: `?page=1&limit=10`)
+- As operações de transferência são executadas dentro de uma transação PostgreSQL.
+- As contas são bloqueadas (`SELECT ... FOR UPDATE`) em ordem determinística para reduzir condições de corrida.
+- Débito, crédito, registro da transferência e registros de histórico são confirmados ou revertidos juntos.
+- O saldo não pode ficar negativo; valor precisa ser positivo com até duas casas decimais.
+- Não é permitido transferir para a mesma conta nem de/para conta inativa.
 
-### Histórico
-- `GET /accounts/:id/transfers` - Histórico da conta (query: `?start_date=YYYY-MM-DD&end_date=YYYY-MM-DD`)
-- `GET /transfers/export` - Exportar histórico (query: `?start_date=YYYY-MM-DD&end_date=YYYY-MM-DD`)
+## Escopo
 
-## 🔒 Autenticação
+Dados fictícios e uso demonstrativo. Fora do escopo: Pix/TED, integração com instituições externas, interface web, multi-moeda e reversão automática.
 
-A maioria dos endpoints requer autenticação JWT. Inclua o token no header:
+## AI-DLC
 
-```
-Authorization: Bearer <seu-token-jwt>
-```
-
-## 🗂️ Estrutura do Projeto
-
-```
-src/
-├── server.ts                 # Entry point
-├── middleware/
-│   ├── errorHandler.ts       # Tratamento de erros
-│   └── jwt.ts                # Middleware de autenticação JWT
-├── components/
-│   ├── account/
-│   │   └── account.ts        # Entidade Account
-│   ├── history/
-│   │   └── history.ts        # Entidade History
-│   ├── transfer/
-│   │   └── transfer.ts       # Entidade Transfer
-│   ├── validation/
-│   │   ├── validator.ts      # Validadores
-│   │   └── accountValidator.ts  # Validadores de conta
-├── handlers/
-│   ├── accountHandler.ts     # Handlers de conta
-│   ├── transferHandler.ts    # Handlers de transferência
-│   └── historyHandler.ts     # Handlers de histórico
-├── repositories/
-│   ├── accountRepository.ts  # Repositório de conta
-│   ├── transferRepository.ts # Repositório de transferência
-│   └── historyRepository.ts  # Repositório de histórico
-├── services/
-│   ├── accountService.ts     # Serviços de conta
-│   ├── transferService.ts    # Serviços de transferência
-│   ├── historyService.ts     # Serviços de histórico
-│   └── validation/
-│       └── accountValidator.ts  # Serviço de validação
-└── test/
-    └── testUtils.ts          # Utilitários de teste
-```
-
-## 🔄 CI/CD
-
-O pipeline de integração contínua inclui:
-
-1. Instalação de dependências
-2. Build do TypeScript
-3. Execução de testes
-4. Análise de cobertura (mínimo 80%)
-5. Linter (ESLint)
-
-## 📊 Métricas de Qualidade
-
-- **Cobertura de Testes**: 80%+
-- **Linhas de Código**: ~1500
-- **Componentes**: 5
-- **Serviços**: 4
-
-## 🤝 Contribuindo
-
-1. Crie um branch para sua feature (`git checkout -b feature/AmazingFeature`)
-2. Commit suas mudanças (`git commit -m 'Add some AmazingFeature'`)
-3. Push para o branch (`git push origin feature/AmazingFeature`)
-4. Abra um Pull Request
-
-## 📝 Licença
-
-Este projeto está licenciado sob a licença MIT.
-
-## 🙏 Agradecimentos
-
-- AI-DLC - Por fornecer a metodologia e estrutura para o desenvolvimento
-- Todos os colaboradores que contribuíram para este projeto
+Os artefatos de workflow estão preservados nas pastas `aidlc/` e `.kiro/` para evidenciar o processo de desenvolvimento e as decisões registradas.

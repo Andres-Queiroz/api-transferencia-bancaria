@@ -117,7 +117,7 @@ export class HistoryService implements HistoryService {
   }
 
   public async exportHistory(startDate?: string, endDate?: string): Promise<object> {
-    const histories = await this.historyRepository.findByAccount('%', startDate, endDate);
+    const histories = await this.historyRepository.exportAll(startDate, endDate);
     
     const exportData = histories.map(h => ({
       historyId: h.id,

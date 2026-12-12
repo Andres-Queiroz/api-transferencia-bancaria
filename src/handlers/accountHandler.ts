@@ -29,8 +29,9 @@ export class AccountHandler {
       }
       
       if (error instanceof AccountServiceError) {
-        res.status(400).json({
-          error: 'Bad Request',
+        const notFound = error.message.toLowerCase().includes('not found');
+        res.status(notFound ? 404 : 400).json({
+          error: notFound ? 'Not Found' : 'Bad Request',
           message: error.message
         });
         return;
@@ -92,8 +93,9 @@ export class AccountHandler {
       }
     } catch (error) {
       if (error instanceof AccountServiceError) {
-        res.status(400).json({
-          error: 'Bad Request',
+        const notFound = error.message.toLowerCase().includes('not found');
+        res.status(notFound ? 404 : 400).json({
+          error: notFound ? 'Not Found' : 'Bad Request',
           message: error.message
         });
         return;

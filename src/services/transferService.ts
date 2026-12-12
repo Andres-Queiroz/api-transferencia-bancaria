@@ -1,6 +1,6 @@
 import { TransferRepository } from '../repositories/transferRepository';
 import { AccountRepository } from '../repositories/accountRepository';
-import { AccountNotFoundError, InsufficientFundsError, validateDifferentAccounts } from '../services/validation/accountValidator';
+import { AccountNotFoundError, InsufficientFundsError } from '../services/validation/accountValidator';
 
 export interface TransferService {
   createTransfer(accountFrom: string, accountTo: string, amount: number): Promise<object>;
@@ -18,60 +18,38 @@ export class TransferServiceError extends Error {
 
 export class TransferService implements TransferService {
   private transferRepository: TransferRepository;
-  private accountRepository: AccountRepository;
 
   constructor(
     transferRepository: TransferRepository,
-    accountRepository: AccountRepository
+    _accountRepository: AccountRepository
   ) {
     this.transferRepository = transferRepository;
-    this.accountRepository = accountRepository;
   }
 
   public async createTransfer(accountFrom: string, accountTo: string, amount: number): Promise<object> {
-    validateDifferentAccounts(accountFrom, accountTo);
-
-    const fromAccount = await this.accountRepository.findById(accountFrom);
-    const toAccount = await this.accountRepository.findById(accountTo);
-
-    if (!fromAccount) {
-      throw new AccountNotFoundError(accountFrom);
+    const transferId = crypto.randomUUID();
+    let result: any;
+    try {
+      result = await this.transferRepository.executeTransfer(accountFrom, accountTo, amount, transferId);
+    } catch (error: any) {
+      switch (error?.code) {
+        case 'ACCOUNT_FROM_NOT_FOUND':
+          throw new AccountNotFoundError(accountFrom);
+        case 'ACCOUNT_TO_NOT_FOUND':
+          throw new AccountNotFoundError(accountTo);
+        case 'INSUFFICIENT_FUNDS':
+          throw new InsufficientFundsError(accountFrom, Number(error.balance ?? 0), amount);
+        case 'SAME_ACCOUNT':
+        case 'INVALID_AMOUNT':
+        case 'ACCOUNT_FROM_INACTIVE':
+        case 'ACCOUNT_TO_INACTIVE':
+          throw new TransferServiceError(error.message);
+        default:
+          throw error;
+      }
     }
 
-    if (!toAccount) {
-      throw new AccountNotFoundError(accountTo);
-    }
-
-    const fromBalance = parseFloat(fromAccount.balance);
-    
-    if (fromBalance < amount) {
-      throw new InsufficientFundsError(accountFrom, fromBalance, amount);
-    }
-
-    if (fromAccount.status.toLowerCase() !== 'ativa') {
-      throw new TransferServiceError(`Account ${accountFrom} is inactive`);
-    }
-
-    if (toAccount.status.toLowerCase() !== 'ativa') {
-      throw new TransferServiceError(`Account ${accountTo} is inactive`);
-    }
-
-    const transfer = await this.transferRepository.create({
-      id: crypto.randomUUID(),
-      accountFrom,
-      accountTo,
-      amount,
-      status: 'aprovada',
-      createdAt: new Date().toISOString()
-    });
-
-    const newFromBalance = fromBalance - amount;
-    await this.accountRepository.updateBalance(accountFrom, newFromBalance);
-
-    const toBalance = parseFloat(toAccount.balance);
-    const newToBalance = toBalance + amount;
-    await this.accountRepository.updateBalance(accountTo, newToBalance);
-
+    const transfer = result.transfer;
     return {
       success: true,
       message: 'Transfer completed successfully',
@@ -83,16 +61,7 @@ export class TransferService implements TransferService {
         status: transfer.status,
         createdAt: transfer.created_at
       },
-      balances: {
-        from: {
-          id: accountFrom,
-          balance: newFromBalance
-        },
-        to: {
-          id: accountTo,
-          balance: newToBalance
-        }
-      }
+      balances: result.balances
     };
   }
 

@@ -1,6 +1,7 @@
 import express, { Application } from 'express';
 import cors from 'cors';
 import helmet from 'helmet';
+import 'dotenv/config';
 import { validateToken } from './middleware/jwt';
 import { errorHandler, notFoundHandler } from './middleware/errorHandler';
 import { PostgreSQLAccountRepository } from './repositories/accountRepository';
@@ -12,6 +13,7 @@ import { HistoryService } from './services/historyService';
 import { accountHandler } from './handlers/accountHandler';
 import { transferHandler } from './handlers/transferHandler';
 import { historyHandler } from './handlers/historyHandler';
+import { validateTransferRequest } from './services/validation/validator';
 
 const app: Application = express();
 const PORT = process.env.PORT || 3000;
@@ -45,10 +47,12 @@ app.get('/health', (_req, res) => {
   });
 });
 
-app.post('/transfers', validateToken, transferH.create.bind(transferH));
+app.post('/accounts', accountH.createAccount.bind(accountH));
+app.patch('/accounts/:id', validateToken, accountH.updateStatus.bind(accountH));
+app.get('/accounts/:id/balance', validateToken, accountH.getBalance.bind(accountH));
+app.post('/transfers', validateToken, validateTransferRequest, transferH.create.bind(transferH));
 app.get('/transfers/:id', validateToken, transferH.get.bind(transferH));
 app.get('/transfers', validateToken, transferH.list.bind(transferH));
-app.get('/accounts/:id/balance', validateToken, accountH.getBalance.bind(accountH));
 app.get('/accounts/:id/transfers', validateToken, historyH.list.bind(historyH));
 app.get('/transfers/export', validateToken, historyH.export.bind(historyH));
 
